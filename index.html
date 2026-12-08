@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlwaysFit | Óleo de Prímula</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --pink:#d4145a;
+ --dark-pink:#a70d43;
+ --light-pink:#fff0f5;
+ --black:#191419;
+ --gray:#777078;
+ --border:#f0dce4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:'DM Sans',sans-serif;
+ color:var(--black);
+ background:#fff;
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:min(1150px,90%);margin:auto}
+section{scroll-margin-top:85px}
+
+/* MENU */
+header{
+ position:sticky;top:0;z-index:100;
+ background:#fff;
+ border-bottom:1px solid var(--border);
+}
+.navbar{
+ min-height:75px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+.logo{
+ font-family:Manrope,sans-serif;
+ font-size:25px;font-weight:800;
+ color:var(--pink);
+}
+.logo span{color:var(--black)}
+.nav-links{display:flex;gap:25px}
+.nav-links a{font-size:13px;font-weight:700}
+.nav-links a:hover{color:var(--pink)}
+.menu-btn{
+ display:none;border:0;background:none;
+ font-size:27px;cursor:pointer;
+}
+.btn{
+ display:inline-flex;align-items:center;
+ justify-content:center;
+ background:var(--pink);
+ color:white;border:0;
+ border-radius:8px;padding:14px 22px;
+ font-weight:800;font-size:13px;
+ cursor:pointer;transition:.25s;
+}
+.btn:hover{background:var(--dark-pink);transform:translateY(-2px)}
+.btn-dark{background:var(--black)}
+.btn-dark:hover{background:#444}
+
+/* PORTADA */
+.hero{
+ background:linear-gradient(120deg,#fff0f5,#fff);
+}
+.hero-grid{
+ min-height:570px;
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:55px;align-items:center;
+ padding:65px 0;
+}
+.tag{
+ display:inline-block;
+ background:#ffe0eb;color:var(--dark-pink);
+ padding:8px 15px;border-radius:30px;
+ font-size:11px;font-weight:800;
+ letter-spacing:1px;margin-bottom:20px;
+}
+.hero h1{
+ font-family:Manrope,sans-serif;
+ font-size:clamp(38px,5vw,59px);
+ line-height:1.12;margin-bottom:20px;
+}
+.hero h1 span{color:var(--pink)}
+.hero-text{color:var(--gray);font-size:15px;margin-bottom:25px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-image{
+ height:440px;background:white;
+ border-radius:22px;padding:20px;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;
+}
+.hero-image img{
+ display:block;
+ width:100%;height:100%;
+ max-width:100%;max-height:100%;
+ object-fit:contain;
+}
+.hero-note{font-size:12px;color:var(--gray);margin-top:18px}
+
+/* INFORMACION */
+.info-strip{border-bottom:1px solid var(--border)}
+.info-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ padding:23px 0;gap:15px;
+}
+.info-item{text-align:center}
+.info-item strong{display:block;font-size:14px}
+.info-item span{font-size:11px;color:var(--gray)}
+
+/* SECCIONES */
+.section{padding:85px 0}
+.heading{
+ text-align:center;max-width:700px;
+ margin:0 auto 45px;
+}
+.label{
+ color:var(--pink);font-size:11px;
+ font-weight:800;letter-spacing:2px;
+}
+.heading h2,.product-copy h2{
+ font-family:Manrope,sans-serif;
+ font-size:clamp(28px,4vw,41px);
+ line-height:1.2;margin:12px 0;
+}
+.heading p,.product-copy p{color:var(--gray);font-size:14px}
+
+/* PRODUCTO */
+.product-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:60px;align-items:center;
+}
+.product-photo{
+ height:420px;background:var(--light-pink);
+ border-radius:20px;padding:20px;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;
+}
+.product-photo img{
+ width:100%;height:100%;
+ max-width:100%;max-height:100%;
+ object-fit:contain;display:block;
+}
+.product-copy p{margin:15px 0}
+.points{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin-top:22px;
+}
+.point{
+ padding:15px;background:var(--light-pink);
+ border:1px solid var(--border);border-radius:10px;
+}
+.point strong{display:block;font-size:13px}
+.point small{font-size:11px;color:var(--gray)}
+
+/* INGREDIENTES */
+.ingredients{background:#fff8fa}
+.ingredient-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:17px;
+}
+.ingredient{
+ background:white;padding:25px 18px;
+ border:1px solid var(--border);
+ border-radius:13px;text-align:center;
+}
+.ingredient-icon{
+ width:48px;height:48px;
+ display:grid;place-items:center;
+ border-radius:50%;background:var(--light-pink);
+ color:var(--pink);font-size:22px;
+ margin:0 auto 15px;
+}
+.ingredient h3{font-size:14px;margin-bottom:8px}
+.ingredient p{font-size:11px;color:var(--gray)}
+
+/* PRECIOS */
+.pricing{background:#faf8f9}
+.price-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:20px;
+ align-items:stretch;
+}
+.price-card{
+ min-width:0;
+ background:white;
+ border:1px solid var(--border);
+ border-radius:17px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ transition:.25s;
+}
+.price-card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 12px 30px rgba(150,20,75,.10);
+}
+
+/* IMAGENES CORREGIDAS */
+.price-image{
+ width:100%;
+ height:210px;
+ min-height:210px;
+ background:var(--light-pink);
+ padding:12px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+ position:relative;
+}
+.price-image img{
+ display:block;
+ width:100%;
+ height:100%;
+ max-width:100%;
+ max-height:100%;
+ object-fit:contain;
+ object-position:center;
+ position:relative;
+}
+.price-body{
+ padding:22px;
+ display:flex;
+ flex-direction:column;
+ flex:1;
+}
+.price-body h3{font-size:17px}
+.price-number{
+ color:var(--pink);
+ font-size:25px;
+ font-weight:800;
+ margin:12px 0;
+}
+.price-body p{
+ color:var(--gray);
+ font-size:12px;
+ margin-bottom:20px;
+ flex:1;
+}
+.price-body .btn{width:100%}
+.notice{
+ margin-top:25px;padding:17px;
+ background:#fff0f5;border-radius:10px;
+ color:#75364d;font-size:12px;
+}
+
+/* CARACTERISTICAS */
+.benefit-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.benefit{
+ padding:25px;border:1px solid var(--border);
+ border-radius:14px;
+}
+.benefit h3{font-size:15px;margin-bottom:9px}
+.benefit p{font-size:12px;color:var(--gray)}
+.benefit-icon{font-size:25px;color:var(--pink);margin-bottom:12px}
+
+/* PREGUNTAS */
+.faq{background:#faf8f9}
+.faq-list{max-width:780px;margin:auto}
+.faq-item{
+ background:white;border:1px solid var(--border);
+ border-radius:10px;margin-bottom:12px;overflow:hidden;
+}
+.faq-question{
+ width:100%;border:0;background:white;
+ padding:18px;text-align:left;
+ display:flex;justify-content:space-between;
+ font-weight:800;cursor:pointer;
+}
+.faq-question span{color:var(--pink);font-size:20px}
+.faq-answer{
+ display:none;padding:0 18px 18px;
+ font-size:13px;color:var(--gray);
+}
+.faq-item.active .faq-answer{display:block}
+
+/* CONTACTO */
+.cta{padding:70px 0}
+.cta-box{
+ background:linear-gradient(120deg,#a70d43,#e52c70);
+ color:white;text-align:center;
+ border-radius:22px;padding:60px 20px;
+}
+.cta-box h2{font-family:Manrope,sans-serif;font-size:clamp(28px,4vw,42px)}
+.cta-box p{
+ max-width:550px;margin:15px auto 25px;
+ color:#ffe3ed;font-size:14px;
+}
+.btn-white{background:white;color:var(--dark-pink)}
+.btn-white:hover{background:#ffe6ef}
+
+/* PIE */
+footer{background:#191419;color:white}
+.footer-grid{
+ display:grid;grid-template-columns:1.5fr 1fr 1fr;
+ gap:40px;padding:50px 0;
+}
+.footer-grid h3{font-size:13px;margin-bottom:15px}
+.footer-grid p,.footer-grid a{
+ display:block;color:#c9bec4;
+ font-size:12px;margin-bottom:10px;
+}
+.footer-grid a:hover{color:#ff76a5}
+.footer-bottom{
+ border-top:1px solid #ffffff20;
+ padding:18px 0;font-size:11px;color:#b7abb2;
+}
+
+/* WHATSAPP OFICIAL FIJO */
+.whatsapp{
+ position:fixed;
+ right:22px;
+ bottom:22px;
+ width:62px;
+ height:62px;
+ border-radius:50%;
+ background:#25D366;
+ color:white;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ z-index:9999;
+ box-shadow:0 5px 22px rgba(37,211,102,.45);
+ transition:.25s;
+}
+.whatsapp:hover{
+ transform:scale(1.10);
+ background:#20bd5a;
+}
+.whatsapp svg{
+ width:35px;
+ height:35px;
+ display:block;
+ fill:white;
+}
+
+/* FORMULARIO */
+.modal{
+ display:none;position:fixed;inset:0;
+ z-index:5000;background:#0009;
+ padding:15px;align-items:center;justify-content:center;
+}
+.modal.open{display:flex}
+.modal-panel{
+ background:white;width:100%;max-width:550px;
+ max-height:95vh;overflow:auto;
+ border-radius:16px;padding:28px;
+ position:relative;
+}
+.close{
+ position:absolute;right:17px;top:10px;
+ border:0;background:none;font-size:27px;cursor:pointer;
+}
+.modal-panel h2{color:var(--pink);margin-bottom:5px}
+.modal-panel>p{font-size:12px;color:var(--gray)}
+.summary{
+ background:var(--light-pink);padding:14px;
+ border-radius:9px;margin:18px 0;
+ font-size:13px;font-weight:800;
+}
+.form-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800}
+.field input,.field select,.field textarea{
+ padding:12px;border:1px solid var(--border);
+ border-radius:8px;outline:none;width:100%;
+ font-size:13px;
+}
+.field input:focus,.field select:focus{border-color:var(--pink)}
+.submit{
+ width:100%;background:var(--pink);color:white;
+ border:0;border-radius:8px;padding:15px;
+ font-weight:800;cursor:pointer;margin-top:10px;
+}
+.status{text-align:center;font-size:12px;color:var(--pink);margin-top:10px}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+ .hero-grid,.product-grid{grid-template-columns:1fr;gap:35px}
+ .hero-image{height:370px}
+ .price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ingredient-grid{grid-template-columns:repeat(2,1fr)}
+ .benefit-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .nav-links{
+ display:none;position:absolute;top:75px;left:0;
+ width:100%;background:white;padding:22px 5%;
+ flex-direction:column;gap:18px;
+ }
+ .nav-links.show{display:flex}
+ .menu-btn{display:block}
+ .navbar>.btn{display:none}
+ .hero-grid{padding:45px 0}
+ .hero-image{height:310px}
+ .info-grid{grid-template-columns:1fr}
+ .section{padding:60px 0}
+ .price-grid{grid-template-columns:1fr;max-width:420px;margin:auto}
+ .price-image{height:220px;min-height:220px}
+ .ingredient-grid,.benefit-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .modal-panel{padding:24px 17px}
+ .hero-buttons .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container navbar">
+  <a href="#inicio" class="logo">Always<span>Fit</span></a>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#inicio">Inicio</a>
+   <a href="#producto">Producto</a>
+   <a href="#ingredientes">Ingredientes</a>
+   <a href="#precios">Presentaciones</a>
+   <a href="#preguntas">Preguntas</a>
+  </nav>
+
+  <button class="btn" onclick="abrirFormulario(1)">
+   Consultar producto →
+  </button>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+ </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+ <div class="container hero-grid">
+  <div>
+   <span class="tag">CONOCE ALWAYSFIT</span>
+   <h1>Cuida tu rutina. <span>Conoce AlwaysFit.</span></h1>
+   <p class="hero-text">
+    Descubre el óleo de Prímula, Borragem y Linaza
+    con Vitamina E. Una presentación líquida de
+    30 ml con gotero para uso adulto.
+   </p>
+   <div class="hero-buttons">
+    <button class="btn" onclick="abrirFormulario(1)">Realizar pedido →</button>
+    <a href="#producto" class="btn btn-dark">Conocer producto</a>
+   </div>
+   <p class="hero-note">Presentación de 30 ml · Suplemento alimentario líquido · Uso adulto</p>
+  </div>
+
+  <div class="hero-image">
+   <img src="principal.jpg" alt="AlwaysFit óleo de Prímula">
+  </div>
+ </div>
+</section>
+
+<div class="info-strip">
+ <div class="container info-grid">
+  <div class="info-item"><strong>AlwaysFit</strong><span>Producto líquido</span></div>
+  <div class="info-item"><strong>30 ml</strong><span>Contenido líquido</span></div>
+  <div class="info-item"><strong>Vitamina E</strong><span>Incluida en la fórmula</span></div>
+ </div>
+</div>
+
+<section class="section" id="producto">
+ <div class="container product-grid">
+  <div class="product-photo">
+   <img src="principal.jpg" alt="Producto AlwaysFit 30 ml">
+  </div>
+
+  <div class="product-copy">
+   <span class="label">NUESTRO PRODUCTO</span>
+   <h2>AlwaysFit: una combinación de aceites</h2>
+   <p>
+    AlwaysFit presenta una combinación de óleo de
+    Prímula, Borragem y Linaza con Vitamina E.
+   </p>
+   <p>
+    Su presentación viene en un frasco oscuro con
+    gotero, que contiene 30 ml de suplemento
+    alimentario líquido para uso adulto.
+   </p>
+
+   <div class="points">
+    <div class="point"><strong>30 ml</strong><small>Contenido líquido</small></div>
+    <div class="point"><strong>Con gotero</strong><small>Presentación líquida</small></div>
+    <div class="point"><strong>Vitamina E</strong><small>Incluida en la fórmula</small></div>
+    <div class="point"><strong>Uso adulto</strong><small>Según etiqueta</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section ingredients" id="ingredientes">
+ <div class="container">
+  <div class="heading">
+   <span class="label">COMPOSICIÓN</span>
+   <h2>Conoce sus ingredientes</h2>
+   <p>Estos son los ingredientes destacados en la etiqueta del producto.</p>
+  </div>
+
+  <div class="ingredient-grid">
+   <article class="ingredient">
+    <div class="ingredient-icon">✿</div>
+    <h3>Óleo de Prímula</h3>
+    <p>Uno de los aceites incluidos en su composición.</p>
+   </article>
+   <article class="ingredient">
+    <div class="ingredient-icon">❀</div>
+    <h3>Óleo de Borragem</h3>
+    <p>Ingrediente vegetal de la fórmula.</p>
+   </article>
+   <article class="ingredient">
+    <div class="ingredient-icon">❋</div>
+    <h3>Óleo de Linaza</h3>
+    <p>También conocido como aceite de semilla de lino.</p>
+   </article>
+   <article class="ingredient">
+    <div class="ingredient-icon">✦</div>
+    <h3>Vitamina E</h3>
+    <p>Vitamina incluida en la presentación.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section pricing" id="precios">
+ <div class="container">
+  <div class="heading">
+   <span class="label">COMPRA ALWAYSFIT</span>
+   <h2>Elige tu presentación</h2>
+   <p>Selecciona la cantidad que deseas solicitar.</p>
+  </div>
+
+  <div class="price-grid">
+
+   <article class="price-card">
+    <div class="price-image">
+     <img src="primula.jpg" alt="Una unidad AlwaysFit">
+    </div>
+    <div class="price-body">
+     <h3>1 Unidad</h3>
+     <div class="price-number">180 Bs</div>
+     <p>1 frasco AlwaysFit de 30 ml.</p>
+     <button class="btn" onclick="abrirFormulario(1)">Solicitar 1 unidad →</button>
+    </div>
+   </article>
+
+   <article class="price-card">
+    <div class="price-image">
+     <img src="primula.jpg" alt="Dos unidades AlwaysFit">
+    </div>
+    <div class="price-body">
+     <h3>2 Unidades</h3>
+     <div class="price-number">250 Bs</div>
+     <p>2 frascos AlwaysFit de 30 ml.</p>
+     <button class="btn" onclick="abrirFormulario(2)">Solicitar 2 unidades →</button>
+    </div>
+   </article>
+
+   <article class="price-card">
+    <div class="price-image">
+     <img src="primula2.jpg" alt="Tres unidades AlwaysFit">
+    </div>
+    <div class="price-body">
+     <h3>3 Unidades</h3>
+     <div class="price-number">369 Bs</div>
+     <p>3 frascos AlwaysFit de 30 ml.</p>
+     <button class="btn" onclick="abrirFormulario(3)">Solicitar 3 unidades →</button>
+    </div>
+   </article>
+
+  </div>
+
+  <div class="notice">
+   <strong>Importante:</strong> Los precios y condiciones de entrega
+   deben confirmarse antes de completar la compra.
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="heading">
+   <span class="label">INFORMACIÓN</span>
+   <h2>Características de AlwaysFit</h2>
+   <p>Conoce los detalles de su presentación.</p>
+  </div>
+
+  <div class="benefit-grid">
+   <article class="benefit"><div class="benefit-icon">✿</div><h3>Combinación de aceites</h3><p>Contiene Prímula, Borragem y Linaza.</p></article>
+   <article class="benefit"><div class="benefit-icon">✦</div><h3>Con Vitamina E</h3><p>Incluida en la fórmula indicada en la etiqueta.</p></article>
+   <article class="benefit"><div class="benefit-icon">◉</div><h3>Frasco con gotero</h3><p>Presentación líquida en un envase con gotero.</p></article>
+   <article class="benefit"><div class="benefit-icon">30</div><h3>Contenido de 30 ml</h3><p>Frasco de 30 ml de contenido líquido.</p></article>
+   <article class="benefit"><div class="benefit-icon">♡</div><h3>Información clara</h3><p>Consulta los detalles antes de comprar.</p></article>
+   <article class="benefit"><div class="benefit-icon">✓</div><h3>Atención personalizada</h3><p>Consulta disponibilidad y condiciones de entrega.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section faq" id="preguntas">
+ <div class="container">
+  <div class="heading">
+   <span class="label">PREGUNTAS FRECUENTES</span>
+   <h2>¿Tienes alguna duda?</h2>
+  </div>
+
+  <div class="faq-list">
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Qué contiene AlwaysFit?<span>⌄</span></button>
+    <div class="faq-answer">La etiqueta indica óleo de Prímula, Borragem y Linaza con Vitamina E.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Cuánto contenido tiene el frasco?<span>⌄</span></button>
+    <div class="faq-answer">La presentación mostrada contiene 30 ml.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Cómo puedo realizar mi pedido?<span>⌄</span></button>
+    <div class="faq-answer">Selecciona la cantidad, completa el formulario y envía tu solicitud.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Es un medicamento?<span>⌄</span></button>
+    <div class="faq-answer">No. La etiqueta lo identifica como suplemento alimentario líquido.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">¿Paso a paso general de uso?<span>⌄</span></button>
+    <div class="faq-answer">
+         <h3>Revisa la etiqueta del frasco:</h3> Verifica la porción diaria recomendada, el número de gotas por toma y si se sugiere tomarlo con alimentos o en algún momento específico del día.
+
+         <h3>Agita suavemente el envase: </h3> Antes de cada uso, agita el frasco con suavidad para homogenizar los aceites y la vitamina E.
+
+         <h3>Mide la dosis con el gotero:</h3> Presiona la goma superior del gotero, introdúcelo en el líquido, suelta para llenar y cuenta las gotas exactas indicadas en el envase.
+
+         <h3>Consume por vía oral:</h3> Al tratarse de una solución oral, puedes colocar las gotas directamente en la boca o diluirlas en una pequeña cantidad de agua, jugo o comida (si la etiqueta lo permite) para facilitar su ingesta.
+
+         <h3>Cierra y almacena correctamente:</h3> Cierra bien el gotero tras cada toma y guarda el frasco en un lugar fresco, seco y protegido de la luz solar directa, lejos del alcance de los niños.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="container">
+  <div class="cta-box">
+   <h2>Conoce AlwaysFit</h2>
+   <p>Descubre su presentación de 30 ml y consulta su disponibilidad.</p>
+   <button class="btn btn-white" onclick="abrirFormulario(1)">Consultar producto →</button>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container footer-grid">
+  <div>
+   <a href="#inicio" class="logo">Always<span style="color:white">Fit</span></a>
+   <p style="margin-top:15px">Conoce nuestra presentación de Prímula, Borragem y Linaza con Vitamina E.</p>
+  </div>
+  <div>
+   <h3>NAVEGACIÓN</h3>
+   <a href="#inicio">Inicio</a>
+   <a href="#producto">Producto</a>
+   <a href="#ingredientes">Ingredientes</a>
+   <a href="#precios">Presentaciones</a>
+  </div>
+  <div>
+   <h3>ATENCIÓN</h3>
+   <p>Consulta disponibilidad y precios.</p>
+   <a href="https://wa.me/59174566810" target="_blank">Consultar por WhatsApp</a>
+  </div>
+ </div>
+ <div class="footer-bottom">
+  <div class="container">© <span id="year"></span> AlwaysFit. Todos los derechos reservados.</div>
+ </div>
+</footer>
+
+<!-- ICONO OFICIAL DE WHATSAPP FIJO -->
+<a class="whatsapp" id="whatsappFloat"
+ href="https://wa.me/59174566810"
+ target="_blank" rel="noopener"
+ aria-label="Contactar por WhatsApp">
+
+ <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <path d="M16.01 3.2a12.7 12.7 0 0 0-10.9 19.2L3.4 28.8l6.6-1.7a12.7 12.7 0 1 0 6-23.9zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4a10.4 10.4 0 1 1 9 4.9zm5.7-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.4-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/>
+ </svg>
+</a>
+
+<!-- FORMULARIO -->
+<div class="modal" id="orderModal">
+ <div class="modal-panel">
+  <button class="close" onclick="cerrarFormulario()">×</button>
+  <h2>Solicitar AlwaysFit</h2>
+  <p>Completa tus datos para enviar tu pedido.</p>
+
+  <div class="summary" id="summary">AlwaysFit — 1 unidad — 180 Bs</div>
+
+  <form id="orderForm">
+   <input type="hidden" name="producto" value="AlwaysFit Prímula Borragem Linaza Vitamina E">
+   <input type="hidden" name="cantidad" id="cantidad" value="1">
+   <input type="hidden" name="precio" id="precioInput" value="180 Bs">
+
+   <div class="form-grid">
+    <div class="field full">
+     <label>Nombre completo *</label>
+     <input type="text" name="nombre" required placeholder="Tu nombre completo">
+    </div>
+
+    <div class="field">
+     <label>WhatsApp *</label>
+     <input type="tel" name="telefono" required placeholder="Tu número">
+    </div>
+
+    <div class="field">
+     <label>Departamento *</label>
+     <select name="departamento" required>
+      <option value="">Seleccionar</option>
+      <option>La Paz</option>
+      <option>Santa Cruz</option>
+      <option>Cochabamba</option>
+      <option>Oruro</option>
+      <option>Potosí</option>
+      <option>Chuquisaca</option>
+      <option>Tarija</option>
+      <option>Beni</option>
+      <option>Pando</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>Ciudad *</label>
+     <input type="text" name="ciudad" required>
+    </div>
+
+    <div class="field">
+     <label>Dirección *</label>
+     <input type="text" name="direccion" required>
+    </div>
+
+    <div class="field full">
+     <label>Observaciones</label>
+     <textarea name="observaciones" rows="3" placeholder="Información adicional..."></textarea>
+    </div>
+   </div>
+
+   <button type="submit" class="submit" id="submitOrder">Enviar solicitud</button>
+   <p class="status" id="formStatus"></p>
+  </form>
+ </div>
+</div>
+
+<script>
+const GOOGLE_SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbxe-ZDuf0GuxOA0RQ7dYP1gaxJDwLtqFy4xp7X_wGu1-7UGjoJ651Bbcd6eG-3AX82sdw/exec";
+
+const WHATSAPP_NUMBER = "59174566810";
+
+const PRECIOS = {
+ 1: "180 Bs",
+ 2: "250 Bs",
+ 3: "369 Bs"
+};
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+document.getElementById("whatsappFloat").href=
+"https://wa.me/"+WHATSAPP_NUMBER+
+"?text="+encodeURIComponent("Hola, quiero información sobre  PRIMULA, AlwaysFit.");
+
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("show");
+ });
+});
+
+const modal=document.getElementById("orderModal");
+
+function abrirFormulario(cantidad){
+ const precio = PRECIOS[cantidad];
+ document.getElementById("cantidad").value=cantidad;
+ document.getElementById("precioInput").value=precio;
+ document.getElementById("summary").textContent=
+ "AlwaysFit — "+cantidad+
+ (cantidad===1?" unidad":" unidades")+
+ " — "+precio;
+ document.getElementById("formStatus").textContent="";
+ modal.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+
+function cerrarFormulario(){
+ modal.classList.remove("open");
+ document.body.style.overflow="";
+}
+
+modal.addEventListener("click",e=>{
+ if(e.target===modal)cerrarFormulario();
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")cerrarFormulario();
+});
+
+function toggleFaq(button){
+ const item=button.closest(".faq-item");
+ const active=item.classList.contains("active");
+ document.querySelectorAll(".faq-item").forEach(f=>{
+  f.classList.remove("active");
+ });
+ if(!active)item.classList.add("active");
+}
+
+document.getElementById("orderForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+
+ const form=e.currentTarget;
+ const button=document.getElementById("submitOrder");
+ const status=document.getElementById("formStatus");
+
+ if(!form.reportValidity())return;
+
+ const data=Object.fromEntries(new FormData(form).entries());
+
+ button.disabled=true;
+ button.textContent="Enviando...";
+ status.textContent="";
+
+ try{
+  const parametros=new URLSearchParams();
+  Object.entries(data).forEach(([key,value])=>{
+   parametros.append(key,value);
+  });
+
+  await fetch(GOOGLE_SCRIPT_URL,{
+   method:"POST",
+   mode:"no-cors",
+   body:parametros
+  });
+
+  status.textContent="Solicitud transmitida. Verifica la recepción del pedido.";
+  form.reset();
+  document.getElementById("cantidad").value="1";
+
+ }catch(error){
+  status.textContent="No se pudo transmitir. Intenta nuevamente.";
+  console.error(error);
+ }finally{
+  button.disabled=false;
+  button.textContent="Enviar solicitud";
+ }
+});
+</script>
+
+</body>
+</html>
